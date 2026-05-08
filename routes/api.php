@@ -8,4 +8,10 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::apiResource('leads', LeadController::class);
+Route::apiResource('leads', LeadController::class)
+    ->only(['index', 'show'])
+    ->middleware('throttle:leads-read');
+
+Route::apiResource('leads', LeadController::class)
+    ->only(['store', 'update', 'destroy'])
+    ->middleware('throttle:leads-write');
